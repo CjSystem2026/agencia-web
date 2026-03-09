@@ -1,0 +1,232 @@
+---
+const steps = [
+  {
+    number: "01",
+    title: "Descubrimiento",
+    description:
+      "Analizamos tu negocio, objetivos y audiencia. Definimos la estrategia digital, el alcance del proyecto y los KPIs de éxito.",
+    details: [
+      "Análisis de mercado",
+      "Definición de objetivos",
+      "Roadmap del proyecto",
+    ],
+  },
+  {
+    number: "02",
+    title: "Diseño y prototipado",
+    description:
+      "Creamos wireframes y prototipos interactivos de alta fidelidad. Iteramos contigo hasta lograr el diseño perfecto.",
+    details: ["Wireframes UI/UX", "Prototipo interactivo", "Sistema de diseño"],
+  },
+  {
+    number: "03",
+    title: "Desarrollo y lanzamiento",
+    description:
+      "Desarrollamos con código limpio y mejores prácticas. Testing riguroso, optimización de velocidad y puesta en marcha.",
+    details: [
+      "Desarrollo frontend/backend",
+      "QA y testing",
+      "WPO y lanzamiento",
+    ],
+  },
+  {
+    number: "04",
+    title: "Marketing y Crecimiento",
+    description:
+      "No te dejamos solo tras el lanzamiento. Implementamos estrategias de marketing para atraer tráfico y optimizamos conversiones.",
+    details: ["Estrategia de Ads", "SEO continuo", "Analítica y optimización"],
+  },
+];
+---
+
+<section class="how-it-works section" id="proceso">
+  <div class="container">
+    <div class="how-header">
+      <span class="section-label">Proceso</span>
+      <h2 class="section-title">
+        Cómo hacemos que
+        <span class="gradient-text">tu proyecto sea realidad</span>
+      </h2>
+      <p class="section-subtitle">
+        Un proceso claro y transparente en tres fases para garantizar resultados
+        excepcionales.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+      {
+        steps.map((step, index) => (
+          <div
+            class={`step-card animate-fade-in-up animate-delay-${index + 1}`}
+          >
+            <div class="step-number-wrapper">
+              <span class="step-number">{step.number}</span>
+              {index < steps.length - 1 && <div class="step-connector" />}
+            </div>
+            <div class="step-content">
+              <h3 class="step-title">{step.title}</h3>
+              <p class="step-description">{step.description}</p>
+              <ul class="step-details">
+                {step.details.map((detail) => (
+                  <li class="step-detail">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 8l3 3 5-5"
+                        stroke="var(--accent-light)"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    {detail}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .how-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .how-header .section-label {
+    justify-content: center;
+  }
+
+  .how-header .section-subtitle {
+    margin-inline: auto;
+  }
+
+  .steps-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 768px) {
+    .steps-grid {
+      gap: var(--space-3xl);
+    }
+  }
+
+  .step-card {
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .step-card {
+      gap: var(--space-xl);
+    }
+  }
+
+  .step-number-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--bg-card);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--accent-light);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (min-width: 768px) {
+    .step-number {
+      width: 56px;
+      height: 56px;
+      font-size: var(--text-xl);
+    }
+  }
+
+  .step-connector {
+    position: absolute;
+    top: 44px;
+    width: 2px;
+    height: calc(100% + var(--space-xl));
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  @media (min-width: 768px) {
+    .step-connector {
+      top: 56px;
+      height: calc(100% + var(--space-3xl));
+    }
+  }
+
+  .step-content {
+    padding-top: var(--space-xs);
+  }
+
+  @media (min-width: 768px) {
+    .step-content {
+      padding-top: var(--space-sm);
+    }
+  }
+
+  .step-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+  }
+
+  @media (min-width: 768px) {
+    .step-title {
+      font-size: var(--text-2xl);
+    }
+  }
+
+  .step-description {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--space-lg);
+  }
+
+  .step-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+  .step-detail {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+</style>

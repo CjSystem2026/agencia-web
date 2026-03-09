@@ -1,0 +1,139 @@
+---
+const benefits = [
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+    title: "Desarrollo a medida",
+    description: "Creamos soluciones web personalizadas con las últimas tecnologías: React, Next.js, Astro y más. Código limpio, escalable y de alto rendimiento."
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+    title: "Entrega rápida",
+    description: "Metodología ágil con sprints semanales y entregas incrementales. Tu proyecto en producción en semanas, no meses."
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+    title: "Diseño UI/UX premium",
+    description: "Interfaces elegantes e intuitivas que conectan con tus usuarios. Diseño centrado en la conversión y la experiencia del usuario."
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+    title: "SEO y rendimiento",
+    description: "Optimización desde el primer día. Core Web Vitals perfectos, SEO técnico avanzado y velocidad de carga excepcional."
+  }
+];
+---
+
+<section class="benefits section" id="beneficios">
+  <div class="container">
+    <div class="benefits-header">
+      <span class="section-label">Beneficios</span>
+      <h2 class="section-title">
+        Todo lo que necesitas para
+        <span class="gradient-text">destacar online</span>
+      </h2>
+      <p class="section-subtitle">
+        Combinamos diseño, tecnología y estrategia para crear productos digitales que generan resultados reales.
+      </p>
+    </div>
+
+    <div class="benefits-grid">
+      {benefits.map((benefit, index) => (
+        <article class={`benefit-card animate-fade-in-up animate-delay-${index + 1}`}>
+          <div class="benefit-icon" set:html={benefit.icon} />
+          <h3 class="benefit-title">{benefit.title}</h3>
+          <p class="benefit-description">{benefit.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .benefits-header .section-label {
+    justify-content: center;
+  }
+
+  .benefits-header .section-subtitle {
+    margin-inline: auto;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 640px) {
+    .benefits-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .benefits-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .benefit-card {
+    padding: var(--space-2xl);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .benefit-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+  }
+
+  .benefit-card:hover::before {
+    opacity: 1;
+  }
+
+  .benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: var(--radius-lg);
+    color: var(--accent-light);
+    margin-bottom: var(--space-lg);
+  }
+
+  .benefit-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+  }
+
+  .benefit-description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+</style>

@@ -1,0 +1,130 @@
+---
+const {
+  title = "DaraSoft — Agencia de Desarrollo Web Premium",
+  description = "Transformamos ideas en experiencias digitales extraordinarias. Desarrollo web, diseño UI/UX y soluciones digitales de alto impacto.",
+  image = "/og-image.jpg",
+  url = "https://darasoft.dev",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- SEO Primary -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="DaraSoft" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={url} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="DaraSoft" />
+    <meta property="og:locale" content="es_ES" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Global Styles -->
+    <style is:global>
+      @import "../styles/global.css";
+    </style>
+  </head>
+  <body>
+    <div class="global-parallax">
+      <div class="parallax-elem elem-1"></div>
+      <div class="parallax-elem elem-2"></div>
+      <div class="parallax-elem elem-3"></div>
+      <div class="parallax-elem elem-4"></div>
+    </div>
+    <slot />
+
+    <style is:global>
+      .global-parallax {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      .parallax-elem {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.08;
+        will-change: transform;
+      }
+
+      .elem-1 {
+        width: 300px;
+        height: 300px;
+        background: var(--accent);
+        top: 20%;
+        left: -5%;
+      }
+
+      .elem-2 {
+        width: 400px;
+        height: 400px;
+        background: #2563eb;
+        top: 60%;
+        right: -10%;
+      }
+
+      .elem-3 {
+        width: 250px;
+        height: 250px;
+        background: var(--accent-light);
+        top: 120%;
+        left: 10%;
+      }
+
+      .elem-4 {
+        width: 350px;
+        height: 350px;
+        background: var(--accent);
+        top: 180%;
+        right: 15%;
+      }
+    </style>
+
+    <script>
+      const globalElems = document.querySelectorAll(".parallax-elem");
+
+      if (globalElems.length > 0) {
+        window.addEventListener("scroll", () => {
+          const scrolled = window.scrollY;
+
+          globalElems.forEach((elem, index) => {
+            const speed = 0.03 * (index + 1);
+            const yPos = -(scrolled * speed);
+            (elem as HTMLElement).style.transform = `translateY(${yPos}px)`;
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

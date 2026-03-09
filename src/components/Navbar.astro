@@ -1,0 +1,238 @@
+---
+const navLinks = [
+  { label: "Beneficios", href: "#beneficios" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Proceso", href: "#proceso" },
+  { label: "Testimonios", href: "#testimonios" },
+  { label: "Contacto", href: "#contacto" },
+];
+---
+
+<header class="navbar" id="navbar">
+  <nav class="container navbar-inner">
+    <a href="/" class="navbar-logo" aria-label="DaraSoft - Inicio">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect width="32" height="32" rx="8" fill="url(#logo-gradient)"></rect>
+        <path
+          d="M10 10h6a6 6 0 0 1 0 12h-6V10z"
+          stroke="white"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"></path>
+        <defs>
+          <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
+            <stop stop-color="#7c3aed"></stop>
+            <stop offset="1" stop-color="#2563eb"></stop>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="navbar-brand">DaraSoft</span>
+    </a>
+
+    <ul class="navbar-links" id="navbar-links">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a href={link.href} class="navbar-link">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a href="#contacto" class="btn btn-primary navbar-cta">
+      Comenzar proyecto
+    </a>
+
+    <button
+      class="navbar-toggle"
+      id="navbar-toggle"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+    >
+      <span class="navbar-toggle-bar"></span>
+      <span class="navbar-toggle-bar"></span>
+      <span class="navbar-toggle-bar"></span>
+    </button>
+  </nav>
+</header>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: var(--space-md) 0;
+    transition: all var(--transition-base);
+    background: transparent;
+  }
+
+  .navbar.scrolled {
+    background: rgba(10, 10, 11, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--space-sm) 0;
+  }
+
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+  }
+
+  .navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    z-index: 10;
+  }
+
+  .navbar-brand {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .navbar-links {
+    display: none;
+    gap: var(--space-xs);
+  }
+
+  .navbar-link {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-radius: var(--radius-md);
+    transition: color var(--transition-fast);
+  }
+
+  .navbar-link:hover {
+    color: var(--text-primary);
+  }
+
+  .navbar-cta {
+    display: none;
+    padding: 0.5rem 1.25rem;
+    font-size: var(--text-sm);
+  }
+
+  /* Hamburger */
+  .navbar-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-sm);
+    z-index: 10;
+  }
+
+  .navbar-toggle-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+  }
+
+  .navbar-toggle.active .navbar-toggle-bar:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .navbar-toggle.active .navbar-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar-toggle.active .navbar-toggle-bar:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Mobile Menu */
+  .navbar-links.active {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 10, 11, 0.98);
+    backdrop-filter: blur(20px);
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    z-index: 5;
+  }
+
+  .navbar-links.active .navbar-link {
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+  }
+
+  /* Desktop */
+  @media (min-width: 768px) {
+    .navbar-links {
+      display: flex;
+    }
+
+    .navbar-cta {
+      display: inline-flex;
+    }
+
+    .navbar-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Scroll effect
+  const navbar = document.getElementById("navbar");
+  if (navbar) {
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+  }
+
+  // Mobile menu toggle
+  const toggle = document.getElementById("navbar-toggle");
+  const links = document.getElementById("navbar-links");
+
+  if (toggle && links) {
+    toggle.addEventListener("click", () => {
+      const isActive = toggle.classList.toggle("active");
+      links.classList.toggle("active");
+      toggle.setAttribute("aria-expanded", String(isActive));
+      document.body.style.overflow = isActive ? "hidden" : "";
+    });
+
+    // Close mobile menu on link click
+    links.querySelectorAll(".navbar-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        toggle.classList.remove("active");
+        links.classList.remove("active");
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      });
+    });
+  }
+</script>

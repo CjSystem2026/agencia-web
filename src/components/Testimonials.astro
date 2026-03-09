@@ -1,0 +1,207 @@
+---
+const testimonials = [
+  {
+    name: "María García",
+    role: "CEO, TechStartup",
+    avatar: "MG",
+    rating: 5,
+    quote:
+      "DaraSoft transformó completamente nuestra presencia digital. El nuevo sitio web aumentó nuestras conversiones un 300% en solo 3 meses. Su equipo es excepcional.",
+  },
+  {
+    name: "Carlos Rodríguez",
+    role: "Director de Marketing, Finova",
+    avatar: "CR",
+    rating: 5,
+    quote:
+      "Profesionalismo y calidad a otro nivel. Entregaron a tiempo, con un diseño que superó todas nuestras expectativas. Sin duda volveremos a trabajar con ellos.",
+  },
+  {
+    name: "Ana Martínez",
+    role: "Fundadora, EcoShop",
+    avatar: "AM",
+    rating: 5,
+    quote:
+      "Nuestro e-commerce pasó de ser un sitio básico a una experiencia de compra premium. Las ventas se duplicaron en el primer trimestre después del rediseño.",
+  },
+];
+---
+
+<section class="testimonials section" id="testimonios">
+  <div class="container">
+    <div class="testimonials-header">
+      <span class="section-label">Testimonios</span>
+      <h2 class="section-title">
+        Lo que dicen
+        <span class="gradient-text">nuestros clientes</span>
+      </h2>
+      <p class="section-subtitle">
+        No lo decimos nosotros — lo dicen los resultados y la satisfacción de
+        quienes confían en nosotros.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+      {
+        testimonials.map((testimonial, index) => (
+          <article
+            class={`testimonial-card animate-fade-in-up animate-delay-${index + 1}`}
+          >
+            <div class="testimonial-stars">
+              {Array.from({ length: testimonial.rating }).map(() => (
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="var(--accent)"
+                  aria-hidden="true"
+                >
+                  <path d="M9 1l2.47 5.01L17 6.76l-4 3.9.94 5.5L9 13.77l-4.94 2.6.94-5.5-4-3.9 5.53-.75z" />
+                </svg>
+              ))}
+            </div>
+
+            <blockquote class="testimonial-quote">
+              "{testimonial.quote}"
+            </blockquote>
+
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">{testimonial.avatar}</div>
+              <div class="testimonial-info">
+                <cite class="testimonial-name">{testimonial.name}</cite>
+                <span class="testimonial-role">{testimonial.role}</span>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    background: var(--bg-secondary);
+  }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .testimonials-header .section-label {
+    justify-content: center;
+  }
+
+  .testimonials-header .section-subtitle {
+    margin-inline: auto;
+  }
+
+  .testimonials-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: var(--space-md);
+    padding-bottom: var(--space-lg);
+    margin-inline: calc(var(--container-padding) * -1);
+    padding-inline: var(--container-padding);
+    scrollbar-width: none;
+  }
+
+  .testimonials-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonial-card {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+
+  @media (min-width: 640px) {
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      overflow-x: visible;
+      padding-inline: 0;
+      margin-inline: 0;
+    }
+
+    .testimonial-card {
+      flex: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .testimonial-card {
+    padding: var(--space-2xl);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    transition: all var(--transition-base);
+  }
+
+  .testimonial-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .testimonial-stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .testimonial-quote {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: 1.7;
+    flex: 1;
+    font-style: normal;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .testimonial-avatar {
+    width: 44px;
+    height: 44px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .testimonial-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .testimonial-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .testimonial-role {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+</style>

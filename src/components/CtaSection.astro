@@ -1,0 +1,205 @@
+---
+
+---
+
+<section class="cta-section" id="contacto">
+  <div class="cta-bg">
+    <div class="parallax-shape shape-cta-1"></div>
+    <div class="parallax-shape shape-cta-2"></div>
+  </div>
+  <div class="container cta-container">
+    <div class="cta-content animate-fade-in-up">
+      <span class="cta-badge">¿Listo para empezar?</span>
+      <h2 class="cta-title">
+        Hagamos algo
+        <span class="gradient-text">extraordinario</span>
+        juntos
+      </h2>
+      <p class="cta-subtitle">
+        Cuéntanos sobre tu proyecto y recibe una propuesta personalizada en
+        menos de 48 horas. Sin compromiso, sin costos ocultos.
+      </p>
+      <div class="cta-actions">
+        <a href="mailto:hola@darasoft.dev" class="btn btn-primary btn-large">
+          Solicitar presupuesto gratis
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 10h12m0 0l-4-4m4 4l-4 4"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <p class="cta-note">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 1a7 7 0 100 14A7 7 0 008 1z"
+              stroke="var(--text-tertiary)"
+              stroke-width="1.5"></path>
+            <path
+              d="M5 8l2 2 4-4"
+              stroke="var(--accent-light)"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+          Respuesta garantizada en 48h
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    position: relative;
+    padding-block: var(--space-5xl);
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        ellipse at 30% 50%,
+        rgba(124, 58, 237, 0.12) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at 70% 50%,
+        rgba(37, 99, 235, 0.08) 0%,
+        transparent 60%
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cta-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1;
+  }
+
+  .parallax-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.2;
+    will-change: transform;
+  }
+
+  .shape-cta-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    top: -20%;
+    left: -10%;
+  }
+
+  .shape-cta-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+    bottom: -10%;
+    right: -5%;
+  }
+
+  .cta-container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-content {
+    max-width: 700px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .cta-badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent-light);
+    background: var(--accent-glow);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-xl);
+  }
+
+  .cta-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-lg);
+  }
+
+  @media (min-width: 768px) {
+    .cta-title {
+      font-size: var(--text-5xl);
+    }
+  }
+
+  .cta-subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .cta-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+  }
+</style>
+
+<script>
+  const ctaShapes = document.querySelectorAll(".cta-section .parallax-shape");
+
+  if (ctaShapes.length > 0) {
+    const ctaSection = document.getElementById("contacto");
+
+    window.addEventListener("scroll", () => {
+      if (!ctaSection) return;
+
+      const rect = ctaSection.getBoundingClientRect();
+      const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+
+      if (isVisible) {
+        const scrolled = window.innerHeight - rect.top;
+        ctaShapes.forEach((shape, index) => {
+          const speed = 0.05 * (index + 1);
+          const yPos = -(scrolled * speed);
+          (shape as HTMLElement).style.transform = `translateY(${yPos}px)`;
+        });
+      }
+    });
+  }
+</script>
